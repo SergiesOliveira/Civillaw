@@ -1,17 +1,13 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Civillaw.ai</title>
-</head>
-<body>
-    {% extends "civillaw_main/base.html" %}
-    
+{% extends "base.html" %}
+{% load static %}
 
-    {% block content %}
-        <p>Esta pagina apresenta um resumo dos indicadores.</p>
-    {% endblock content%}
+
+{% block 'head' %}
+    <link rel="stylesheet" href="{% static 'pessoas/css/pessoas.css' %}">
+{% endblock %}
+
+
+{% block 'dashboard' %}
     
-</body>
-</html>
+    
+{% endblock %}
