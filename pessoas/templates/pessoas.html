@@ -16,23 +16,20 @@
         </div>
 
         <div class="adicionar-pessoas">
-            <form action="{% url "row">
+            <form action="{% url 'pessoas' %}" method="POST">{% csrf_token %} 
+            
+                <p>Nome:</p>
+                <input type="text" class="form-control" placeholder="Nome: " name="nome">
+                <p>E-mail: </p>
+                <input type="email" class="form-control" placeholder="nome@email.com" name="email">
+                <p>CPF: </p>
+                <input type="text" class="form-control" placeholder="___.___.___-__" name="cpf">
+                <hr style="background-color:gray;">
                 
-        </div>
-        
-        <p>Nome:</p>
-        <input type="text" class="form-control" placeholder="Nome: ">
-        <p>E-mail: </p>
-        <input type="email" class="form-control" placeholder="nome@email.com" name="email">
-        <p>CPF: </p>
-        <input type="text" class="form-control" placeholder="___.___.___-__" name="cpf">
-        <hr style="background-color:gray;">
-        
-        <br>
-        <input type="submit" value="Salvar" class="btn-principal">
-
+                <br>
+                <input type="submit" value="Salvar" class="btn-principal">
             </form>
-      
+        </div>
     </div>
 
     
