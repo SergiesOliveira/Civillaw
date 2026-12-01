@@ -1,14 +1,15 @@
 .card-dashboard{
     background-color: var(--main-color);
     width: 10%;
-    margin-left: 1px;
+    margin-left: 200px;
     margin-top: 20px;
     text-align: right;
     padding: 10px;
+    cursor: pointer;
 }
 
 .text-card{
-    font-size: 10px;
+    font-size: 15px;
 }
 
 .btn-add-carros{

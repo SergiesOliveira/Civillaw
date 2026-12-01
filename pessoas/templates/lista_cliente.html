@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Clientes</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <!-- DataTables CSS para Bootstrap 5 + Botões -->
+    <link rel="stylesheet" href="https://datatables.net">
+    <link rel="stylesheet" href="https://datatables.net">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .card-tabela {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        /* Ajuste para esconder a barra de busca padrão do DataTables e usar a nossa personalizada */
+        .dataTables_filter {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h3 class="mb-4 fw-bold text-dark">Gerenciamento de Clientes</h3>
+
+    <div class="card card-tabela p-4">
+        <!-- Barra Superior: Contador, Busca e Botões de Exportação -->
+        <div class="row align-items-center mb-4 g-3">
+            <!-- Contador Total -->
+            <div class="col-md-2">
+                <h2 class="mb-0 fw-bold text-dark">{{ clientes|length }}</h2>
+                <small class="text-muted">Total cadastrados</small>
+            </div>
+
+            <!-- Campo de Busca Inteligente -->
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" id="campoBusca" class="form-control" placeholder="Buscar por Nome, E-mail ou Telefone...">
+                    <button class="btn btn-primary" type="button" id="btnFiltrar">
+                        <i class="bi bi-search"></i> Filtrar
+                    </button>
+                    <button class="btn btn-secondary" type="button" id="btnLimpar">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Botões de Exportação (Excel e PDF) -->
+            <div class="col-md-4 text-md-end" id="botoesExportacao">
+                <!-- Os botões do DataTables serão injetados aqui via JS -->
+            </div>
+        </div>
+
+        <!-- Tabela Inteligente -->
+        <div class="table-responsive">
+            <table id="tabelaClientes" class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome Completo</th>
+                        <th>E-mail</th>
+                        <th>Telefone</th>
+                        <th>Status</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cliente in clientes %}
+                    <tr>
+                        <td class="fw-semibold">{{ cliente.id }}</td>
+                        <td>{{ cliente.nome }}</td>
+                        <td>{{ cliente.email }}</td>
+                        <td>{{ cliente.telefone }}</td>
+                        <td>
+                            {% if cliente.ativo %}
+                                <span class="badge bg-success rounded-pill px-3">Ativo</span>
+                            {% else %}
+                                <span class="badge bg-danger rounded-pill px-3">Inativo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <!-- Ajuste as URLs conforme o seu urls.py -->
+                            <a href="#" class="text-dark me-2" title="Editar">
+                                <i class="bi bi-pencil-fill"></i>
+                            </a>
+                            <a href="#" class="text-danger" title="Excluir" onclick="return confirm('Deseja realmente excluir este cliente?');">
+                                <i class="bi bi-trash-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Nenhum cliente cadastrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts necessários (jQuery, Bootstrap, DataTables e bibliotecas de Exportação) -->
+<script src="https://jquery.com"></script>
+<script src="https://jsdelivr.net"></script>
+
+<!-- DataTables JS -->
+<script src="https://datatables.net"></script>
+<script src="https://datatables.net"></script>
+
+<!-- Extensões para Exportar Excel e PDF -->
+<script src="https://datatables.net"></script>
+<script src="https://datatables.net"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://datatables.net"></script>
+
+<script>
+    $(document).ready(function() {
+        // Inicializa a tabela inteligente
+        var table = $('#tabelaClientes').DataTable({
+            pageLength: 10,
+            lengthChange: false, // Esconde o seletor "Mostrar X registros" para manter o visual limpo
+            language: {
+                url: 'https://datatables.net'
+            },
+            dom: 'Brtip', // Posiciona botões, tabela, info e paginação
+            buttons: [
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="bi bi-file-earmark-excel"></i> Exportar Excel',
+                    className: 'btn btn-outline-success me-2',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4] // Exporta tudo, exceto a coluna "Ações"
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    text: '<i class="bi bi-file-earmark-pdf"></i> Exportar PDF',
+                    className: 'btn btn-outline-danger',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4]
+                    }
+                }
+            ],
+            columnDefs: [
+                { orderable: false, targets: 5 } // Desativa ordenação na coluna "Ações"
+            ]
+        });
+
+        // Move os botões de exportação para o topo direito do layout
+        table.buttons().container().appendTo('#botoesExportacao');
+
+        // Busca inteligente ao digitar ou clicar em Filtrar
+        $('#campoBusca').on('keyup', function() {
+            table.search(this.value).draw();
+        });
+
+        $('#btnFiltrar').on('click', function() {
+            table.search($('#campoBusca').val()).draw();
+        });
+
+        // Botão Limpar
+        $('#btnLimpar').on('click', function() {
+            $('#campoBusca').val('');
+            table.search('').draw();
+        });
+    });
+</script>
+
+</body>
+</html>

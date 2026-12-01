@@ -1,5 +1,5 @@
 from django.contrib import admin
-from civillaw_main.models import Cliente
+# from civillaw_main.models import Cliente
 
 # Register your models here.
-admin.site.register(Cliente)
+# admin.site.register(Cliente)
