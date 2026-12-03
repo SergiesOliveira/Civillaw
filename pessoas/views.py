@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Cliente
+# from .models import Cliente
 
 # Create your views here.
 def pessoas(request):
@@ -11,17 +11,7 @@ def pessoas(request):
         email = request.POST.get('email')
         cpf = request.POST.get('cpf')
         
-        pessoa = Cliente(
-            nome = 'Caua',
-            email = 'caua@gmail.com',
-            cpf = '116.271.968-03'
-        )
-
-        print(pessoa.nome)
-        print(pessoa.email)
-        print(pessoa.cpf)
-
-        pessoa.save()
+        # pessoas.save()
         return HttpResponse('Teste')
             
 
