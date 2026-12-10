@@ -28,7 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'civillaw_main',
     'pessoas',
-    'lista_cliente',
+
 ]
 
 MIDDLEWARE = [
