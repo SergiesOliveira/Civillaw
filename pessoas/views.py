@@ -12,7 +12,10 @@ def pessoas(request):
         cpf = request.POST.get('cpf')
         
         # pessoas.save()
-        return HttpResponse('Teste')
+    else:
+        print("Reprovado")
+    
+    return HttpResponse('Teste')
             
 
 
