@@ -19,9 +19,9 @@ def pessoas(request):
             
 
 
- def lista_cliente():
+# def lista_cliente():
     # cliente = Cliente.objects.all().order_by('-id') # Mais recentes primeiro
     # return render(request, 'lista_cliente.html', {'cliente': cliente})
-    pass
+ #   pass
 
     # return HttpResponse('Teste')
