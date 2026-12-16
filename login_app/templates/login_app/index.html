@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light d-flex align-items-center min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-8 col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0 rounded-3">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-3 text-center fw-semibold">Acessar conta</h1>
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger py-2 small" role="alert">
+                {% for error in form.non_field_errors %}
+                  <div>{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login_app' %}" novalidate>
+              {% csrf_token %}
+
+              {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+              {% endif %}
+
+              <div class="mb-3">
+                <label for="id_username" class="form-label">Usuário</label>
+                <input
+                  type="text"
+                  name="username"
+                  id="id_username"
+                  value="{{ form.username.value|default:'' }}"
+                  class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                  autocomplete="username"
+                  autofocus
+                  required
+                >
+                {% for error in form.username.errors %}
+                  <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="mb-3">
+                <br>
+                <label for="id_password" class="form-label">Senha</label>
+                <input
+                  type="password"
+                  name="password"
+                  id="id_password"
+                  class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+                  autocomplete="current-password"
+                  required
+                >
+                {% for error in form.password.errors %}
+                  <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="d-grid">
+                <br>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://jsdelivr.net"></script>
+</body>
+</html>
+
