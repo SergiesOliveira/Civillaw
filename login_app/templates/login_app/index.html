@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Civillaw</title>
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap 5.3 CSS (URL completa) -->
+    <link href="https://cloudflare.com" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://jsdelivr.net">
+    <!-- Bootstrap Icons (URL completa) -->
+    <link rel="stylesheet" href="https://cloudflare.com">
 
-
-    <!-- Google Fonts (Exemplo com Inter e Roboto) -->
+    <!-- Google Fonts (Inter) -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -24,21 +24,19 @@
             overflow-x: hidden;
         }
 
-        /* Lado Esquerdo - Imagem e Logo */
+        /* Lado Esquerdo - Imagem e Logo (sem width: 50% fixo para respeitar o grid) */
         .left-panel {
-            /* Substitua 'img/advogado-bg.jpg' pelo caminho da sua imagem na pasta static */
             background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), 
                         url("{% static 'img/advogada-sorrindo.jpeg' %}") no-repeat center center;
             background-size: cover;
             min-height: 100vh;
-            width: 50%;
             position: relative;
         }
 
         .brand-logo {
             position: absolute;
             top: 2rem;
-            left: 15%;
+            left: 12%;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -60,14 +58,9 @@
             letter-spacing: -0.5px;
         }
 
-        .brand-text span {
-            font-weight: 400;
-        }
-
         /* Lado Direito - Navbar e Formulário */
         .right-panel {
             min-height: 100vh;
-            width: 50%;
             display: flex;
             flex-direction: column;
             background-color: #fcfdfe;
@@ -87,19 +80,19 @@
             pointer-events: none;
         }
 
-        /* Navbar Superior */
+        /* Navbar Superior com espaçamento otimizado */
         .top-nav {
-            padding: 1.5rem 2.5rem;
+            padding: 1.25rem 1.5rem;
             z-index: 1;
         }
 
         .nav-link-custom {
             color: #4a5568;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             text-decoration: none;
-            padding: 0.5rem 0.9rem;
+            padding: 0.4rem 0.6rem;
             transition: color 0.2s;
         }
 
@@ -111,9 +104,9 @@
             border: 1px solid #cbd5e1;
             border-radius: 50px;
             color: #0e4d78;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.45rem 1.3rem;
+            padding: 0.4rem 1rem;
             text-decoration: none;
             background-color: #ffffff;
             transition: all 0.2s;
@@ -127,9 +120,9 @@
             background-color: #0e4d78;
             border-radius: 50px;
             color: #ffffff;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            padding: 0.5rem 1.5rem;
+            padding: 0.45rem 1.1rem;
             text-decoration: none;
             transition: background-color 0.2s;
         }
@@ -139,182 +132,100 @@
             color: #ffffff;
         }
 
-        /* Cartão de Login */
-        .login-container {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            z-index: 1;
-        }
-
-        .login-card {
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
-            padding: 3rem 2.8rem;
-            width: 100%;
-            max-width: 480px;
-            border: 1px solid #f1f5f9;
-        }
-
-        .login-title {
-            color: #1e293b;
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 1.5rem;
-        }
-
-        .login-title .highlight {
-            color: #0e4d78;
-        }
-
-        .login-title .highlight-light {
-            color: #0e4d78;
-            font-weight: 400;
-        }
-
-        .form-label {
-            font-size: 0.85rem;
-            color: #475569;
-            font-weight: 500;
-            margin-bottom: 0.4rem;
-        }
-
-        .form-control-custom {
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 0.65rem 0.9rem;
-            font-size: 0.9rem;
-            color: #1e293b;
-        }
-
-        .form-control-custom:focus {
-            border-color: #0e4d78;
-            box-shadow: 0 0 0 3px rgba(14, 77, 120, 0.12);
-            outline: none;
-        }
-
-        .form-control-password {
-            background-color: #eef4fb;
-            border-color: #cbd5e1;
-        }
-
-        .forgot-password {
-            display: block;
-            text-align: right;
-            font-size: 0.75rem;
-            color: #0e4d78;
-            text-decoration: underline;
-            margin-top: 0.4rem;
-        }
-
-        .btn-submit-login {
-            background-color: #0e4d78;
-            color: #ffffff;
-            border: none;
-            border-radius: 50px;
-            padding: 0.65rem 1.5rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            width: 100%;
-            transition: background-color 0.2s;
-        }
-
-        .btn-submit-login:hover {
-            background-color: #093654;
-            color: #ffffff;
-        }
-
-        .btn-new-user {
-            background-color: #ffffff;
-            color: #0e4d78;
-            border: 1px solid #0e4d78;
-            border-radius: 50px;
-            padding: 0.65rem 1.2rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            width: 100%;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            transition: all 0.2s;
-        }
-
-        .btn-new-user:hover {
-            background-color: #f0f7ff;
-            color: #0e4d78;
-        }
+        /* Mantenha aqui o restante do seu CSS (.login-container, .login-card, etc.) */
     </style>
 </head>
 <body>
 
-<div class="container-fluid p-0">
-    <div class="row g-0">
-        
-        <!-- Coluna Esquerda (Imagem + Logo) -->
-        <div class="col-lg-6 d-none d-md-block left-panel">
-            <a href="{% url 'login_app' %}" class="brand-logo">
-                <div class="brand-icon">
-                    <i class="bi bi-bank2"></i>
-                </div>
-                <div class="brand-text">Civillaw</div>
-            </a>
-        </div>
-
-        <!-- Coluna Direita (Navbar + Card de Login) -->
-        <div class="col-lg-6 right-panel">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
             
-            <!-- Menu Superior -->
-            <header class="top-nav d-flex justify-content-between justify-content-lg-end align-items-center flex-wrap gap-2">
-                <!-- Logo visível apenas em telas menores -->
-                <a href="{% url 'login_app' %}" class="d-flex d-lg-none align-items-center gap-2 text-decoration-none">
-                    <div class="brand-icon py-1 px-2 fs-6"><i class="bi bi-bank2"></i></div>
-                    <div class="brand-text fs-5">Civillaw</div>
-                </a>
-
-                <nav class="d-flex align-items-center gap-1 gap-md-2 flex-nowrap">
-                    <a href="#" class="nav-link-custom d-none d-sm-inline text-nowrap">PLANOS</a>
-                    <div class="dropdown d-none d-sm-inline">
-                        <a href="#" class="nav-link-custom dropdown-toggle  text-nowrap" data-bs-toggle="dropdown">FERRAMENTAS</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Gestão de Processos</a></li>
-                            <li><a class="dropdown-item" href="#">Controle de Prazos</a></li>
-                        </ul>
+            <!-- Coluna Esquerda: visível apenas em telas grandes (lg >= 992px) -->
+            <div class="col-lg-6 d-none d-lg-block left-panel">
+                <a href="{% url 'login_app' %}" class="brand-logo">
+                    <div class="brand-icon">
+                        <i class="bi bi-bank2"></i>
                     </div>
-                    <a href="#" class="nav-link-custom d-none d-sm-inline  text-nowrap">CONTATO</a>
-                    <a href="{% url 'login_app' %}" class="btn-nav-entrar ms-2 text-nowrap">ENTRAR</a>
-                    <a href="#" class="btn-nav-criar text-nowrap">CRIAR CONTA GRATUITA</a>
-                </nav>
-            </header>
+                    <div class="brand-text">Civillaw</div>
+                </a>
+            </div>
 
-            <!-- Área Central com o Cartão -->
-            <main class="login-container">
-                <div class="login-card">
-                    <h1 class="login-title">
-                        Bem-vindo ao <span class="highlight">Civillaw</span><br>
-                        Faça seu login.
-                    </h1>
+            <!-- Coluna Direita: ocupa 100% em mobile/tablet e 50% em desktop -->
+            <div class="col-12 col-lg-6 right-panel">
+                
+                <!-- Menu Superior sem flex-wrap para não quebrar -->
+                <header class="top-nav d-flex justify-content-between justify-content-lg-end align-items-center flex-nowrap gap-2">
+                    <!-- Logo visível apenas quando a coluna esquerda está oculta -->
+                    <a href="{% url 'login_app' %}" class="d-flex d-lg-none align-items-center gap-2 text-decoration-none">
+                        <div class="brand-icon py-1 px-2 fs-6"><i class="bi bi-bank2"></i></div>
+                        <div class="brand-text fs-5">Civillaw</div>
+                    </a>
 
-                    <!-- Exibição de Erros de Autenticação do Django -->
-                    {% if form.errors %}
-                        <div class="alert alert-danger py-2 px-3 small" role="alert">
-                            Usuário ou senha inválidos. Verifique seus dados e tente novamente.
+                    <nav class="d-flex align-items-center gap-1 gap-xl-2 flex-nowrap">
+                        <!-- Links aparecem a partir de telas médias (md) ou extragrandes (xl) dependendo do espaço -->
+                        <a href="#" class="nav-link-custom d-none d-md-inline d-lg-none d-xl-inline text-nowrap">PLANOS</a>
+                        <div class="dropdown d-none d-md-inline d-lg-none d-xl-inline">
+                            <a href="#" class="nav-link-custom dropdown-toggle text-nowrap" data-bs-toggle="dropdown">FERRAMENTAS</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Gestão de Processos</a></li>
+                                <li><a class="dropdown-item" href="#">Controle de Prazos</a></li>
+                            </ul>
                         </div>
-                    {% endif %}
+                        <a href="#" class="nav-link-custom d-none d-md-inline d-lg-none d-xl-inline text-nowrap">CONTATO</a>
+                        
+                        <a href="{% url 'login_app' %}" class="btn-nav-entrar ms-1 text-nowrap">ENTRAR</a>
+                        <a href="#" class="btn-nav-criar text-nowrap">CRIAR CONTA GRATUITA</a>
+                    </nav>
+                </header>
 
-                    <!-- Exibição de Mensagens do Django (messages framework) -->
-                    {% if messages %}
-                        {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }} py-2 px-3 small" role="alert">
-                                {{ message }}
-                            </div>
-                        {% endfor %}
-                    {% endif %}
-
+                <!-- Área Central com o Cartão -->
+                <main class="login-container">
+                    <!-- Seu .login-card e <form> aqui -->
                     <form method="POST" action="{% url 'login_app' %}">
-                        {% csrf_token %}
+                            {% csrf_token %}
+
+                            <!-- Campo de Usuário / E-mail -->
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label">E-mail ou Usuário</label><br>
+                                <input type="text" 
+                                       name="username" 
+                                       id="id_username" 
+                                       class="form-control form-control-custom" 
+                                       placeholder="seuemail@exemplo.com" 
+                                       value="{{ form.username.value|default:'' }}"
+                                       required 
+                                       autofocus>
+                            </div><br>
+
+                            <!-- Campo de Senha -->
+                            <div class="mb-4">
+                                <label for="id_password" class="form-label">Senha</label><br>
+                                <input type="password" 
+                                       name="password" 
+                                       id="id_password" 
+                                       class="form-control form-control-custom form-control-password" 
+                                       placeholder="••••••••" 
+                                       required>   
+                                <br><a href="#" class="forgot-password">Esqueci minha senha</a><br><br>
+                            </div>
+
+                            <!-- Botões de Ação -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn-submit-login">
+                                    ENTRAR
+                                </button>
+                                <a href="#" class="btn-new-user mt-1">
+                                    CRIAR CONTA GRATUITA
+                                </a>
+                            </div>
+                        </form>
+                    </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle (necessário para o dropdown FERRAMENTAS funcionar) -->
+    <script src="https://jsdelivr.net" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
+
