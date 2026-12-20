@@ -16,3 +16,7 @@ def clientes(request):
 
 def login_app(request):
     return HttpResponse("Login no sistema Civillaw")
+
+def login(request):
+    """ pagina login"""
+    return render(request, 'login_app/login.html')
