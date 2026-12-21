@@ -1,102 +1,144 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
     <title>Civillaw - Login</title>
 
-    <!-- Custom fonts for this template-->
-    <link href={% static "fontawesome-free/css/all.min.css" %} rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
+    <!-- Fontes personalizadas -->
+    <link href="{% static 'fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <link href="https://googleapis.com" rel="stylesheet">
 
-    <!-- Custom styles for this template-->
-    <link href={% static "general/css/sb-admin-2.min.css" %} rel="stylesheet">
+    <!-- Estilos do SB Admin 2 -->
+    <link href="{% static 'general/css/sb-admin-2.min.css' %}" rel="stylesheet">
 
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        .split-container {
+            min-height: 100vh;
+        }
+
+        /* Painel Esquerdo com a Imagem em tela cheia */
+        .left-image-panel {
+            background-image: url("{% static 'img/advogada-sorrindo2.jpeg' %}");
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        /* Limita a largura do formulário na metade direita */
+        .login-form-wrapper {
+            width: 100%;
+            max-width: 420px;
+        }
+    </style>
 </head>
 
-<body class="bg-gradient-primary">
+<body>
 
-    <div class="container">
+    <div class="container-fluid p-0">
+        <div class="row no-gutters split-container">
+            
+            <!-- LADO ESQUERDO: Imagem em tela cheia (50% da tela) -->
+            <div class="col-lg-6 d-none d-lg-block left-image-panel">
 
-        <!-- Outer Row -->
-        <div class="row justify-content-center">
+                 <!-- Área clicável invisível posicionada exatamente sobre a caneca -->
+                <a href="https://civillaw.com.br" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                title="Acessar o site Civillaw"
+                class="position-absolute"
+                style="
+                    bottom: 8%;      /* Distância da borda inferior */
+                    right: 9%;       /* Distância da borda direita */
+                    width: 19%;      /* Largura da área da caneca */
+                    height: 18%;     /* Altura da área da caneca */
+                    border-radius: 15px;
+                    z-index: 10;
+                    cursor: pointer;
+                ">
+                </a>
+            </div>
 
-            <div class="col-xl-10 col-lg-12 col-md-9">
+            <!-- LADO DIREITO: Formulário de Login (50% da tela) -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5 bg-white">
+                <div class="login-form-wrapper">
+                    
+                    <div class="text-center mb-4">
+                        <h1 class="h4 text-gray-900 font-weight-bold mb-1">
+                            Bem-vindo ao <span style="color: #0F2A6B;">Civil</span><span style="color: #F97316;">law</span>!
+                        </h1>
+                        <p class="text-gray-600">Faça seu login</p>
+                    </div>
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
-                    <div class="card-body p-0">
-                        <!-- Nested Row within Card Body -->
-                        <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
-                            <div class="col-lg-6">
-                                <div class="p-5">
-                                    <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4">Bem vindo ao Civillaw!</h1>
-                                        <h1 class="h4 text-gray-900 mb-4">Faça seu login</h1>
-                                    </div>
-                                    <form class="user">
-                                        <div class="form-group">
-                                            <input type="email" class="form-control form-control-user"
-                                                id="exampleInputEmail" aria-describedby="emailHelp"
-                                                placeholder="Digitar seu Email...">
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="password" class="form-control form-control-user"
-                                                id="exampleInputPassword" placeholder="Senha">
-                                        </div>
-                                        <div class="form-group">
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="customCheck">
-                                                <label class="custom-control-label" for="customCheck">Não esquecer</label>
-                                            </div>
-                                        </div>
-                                        <a href={% url 'index' %} class="btn btn-primary btn-user btn-block">Entrar</a>
-                                        <hr>
-                                        <a href={% url 'index' %} class="btn btn-google btn-user btn-block">
-                                            <i class="fab fa-google fa-fw"></i> Login with Google
-                                        </a>
-                                        <a href={% url 'index' %} class="btn btn-facebook btn-user btn-block">
-                                            <i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-                                        </a>
-                                    </form>
-                                    <hr>
-                                    <div class="text-center">
-                                        <a class="small" href="forgot-password.html">Esqueceu a senha?</a>
-                                    </div>
-                                    <div class="text-center">
-                                        <a class="small" href="register.html">Novo cadastro!</a>
-                                    </div>
-                                </div>
+                    {% if form.errors %}
+                        <div class="alert alert-danger small" role="alert">
+                            E-mail/usuário ou senha incorretos. Tente novamente.
+                        </div>
+                    {% endif %}
+
+                    <form class="user" method="POST" action="{% url 'login_app' %}">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <input type="text" name="username" class="form-control form-control-user"
+                                id="exampleInputEmail" placeholder="Digite seu e-mail ou usuário..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="password" name="password" class="form-control form-control-user"
+                                id="exampleInputPassword" placeholder="Senha" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="custom-control custom-checkbox small">
+                                <input type="checkbox" class="custom-control-input" id="customCheck" name="remember_me">
+                                <label class="custom-control-label" for="customCheck">Lembrar de mim</label>
                             </div>
                         </div>
-                    </div>
-                </div>
 
+                        <button type="submit" class="btn btn-primary btn-user btn-block">
+                            Entrar
+                        </button>
+                        
+                        <hr>
+                        
+                        <a href="{% url 'index' %}" class="btn btn-google btn-user btn-block">
+                            <i class="fab fa-google fa-fw"></i> Entrar com Google
+                        </a>
+                        <a href="{% url 'index' %}" class="btn btn-facebook btn-user btn-block">
+                            <i class="fab fa-facebook-f fa-fw"></i> Entrar com Facebook
+                        </a>
+                    </form>
+                    
+                    <hr>
+                    <div class="text-center">
+                        <a class="small" href="#">Esqueceu a senha?</a>
+                    </div>
+                    <div class="text-center">
+                        <a class="small" href="#">Novo cadastro!</a>
+                    </div>
+
+                </div>
             </div>
 
         </div>
-
     </div>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src={% static "jquery/jquery.min.js" %}></script>
-    <script src={% static "bootstrap/js/bootstrap.bundle.min.js" %}></script>
-
-    <!-- Core plugin JavaScript-->
-    <script src={% static "jquery-easing/jquery.easing.min.js" %}></script>
-
-    <!-- Custom scripts for all pages-->
-    <script src={% static "general/js/sb-admin-2.min.js" %}></script>
+    <!-- JavaScript principal do Bootstrap -->
+    <script src="{% static 'jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'jquery-easing/jquery.easing.min.js' %}"></script>
+    <script src="{% static 'general/js/sb-admin-2.min.js' %}"></script>
 
 </body>
 
